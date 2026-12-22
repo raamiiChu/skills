@@ -42,6 +42,25 @@ npx skills remove -g -s commit-check
 - Files go to `~/.agents/skills/`, which Codex and Cursor read directly; Claude Code gets symlinks in `~/.claude/skills/`. If symlinks fail (for example on Windows without Developer Mode), add `--copy`.
 - The CLI sends anonymous install telemetry to skills.sh by default; add `--no-telemetry` to opt out.
 
+## Recommended set
+
+Six skills that cover most day-to-day work. Start with these and add the rest when a project needs them.
+
+| Skill | When it helps |
+| --- | --- |
+| `commit-check` | Every change: commits only what is finished, after the project's checks pass. |
+| `docs-sync` | Every change that adds a rule, file or tuned value: keeps the agent instructions and docs in step. |
+| `browser-check` | Every UI change: confirms on screen instead of guessing. |
+| `session-to-skill` | At the end of a stretch of work: turns what was learnt into skills, so the set improves with use. |
+| `add-dependency` | Whenever a package is added: vets it before the project relies on it. |
+| `design-review` | Whenever a design draft changes: sorts what can be built now from what has to wait. |
+
+```bash
+npx skills add raamiiChu/skills -g -a claude-code codex cursor -s commit-check docs-sync browser-check session-to-skill add-dependency design-review
+```
+
+The other four are situational: `coach-tdd` for practice projects, `fact-check` for content with real-world facts, `r3f-scroll-site` for 3D sites, and `wait-what` on demand.
+
 ## Usage
 
 In Claude Code, start a new session and type `/` to see the skills. Agents load a skill on their own when its `description` matches the task; `wait-what` only runs when you invoke it by name.

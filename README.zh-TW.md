@@ -42,6 +42,25 @@ npx skills remove -g -s commit-check
 - 檔案放在 `~/.agents/skills/`，Codex 與 Cursor 直接讀這裡；Claude Code 則在 `~/.claude/skills/` 建立 symlink 指過去。無法建立 symlink 時（例如 Windows 沒開開發人員模式），加上 `--copy`。
 - 這個 CLI 預設會把匿名的安裝紀錄回傳給 skills.sh；不想回傳就加 `--no-telemetry`。
 
+## 推薦組合
+
+涵蓋大部分日常工作的六個 skill。先裝這幾個，專案需要時再加其他的。
+
+| Skill | 什麼時候用得到 |
+| --- | --- |
+| `commit-check` | 每次改完：跑過專案檢查後，只 commit 完成的部分。 |
+| `docs-sync` | 改動加了規則、檔案或調整過的數值時：讓 agent 指示與文件跟上。 |
+| `browser-check` | 每次改 UI：實際看畫面確認，不靠猜。 |
+| `session-to-skill` | 一段工作結束時：把學到的寫成 skill，讓這組 skill 越用越準。 |
+| `add-dependency` | 每次加套件：在專案依賴它之前先檢查。 |
+| `design-review` | 設計稿更新時：分出現在能做的與要等的。 |
+
+```bash
+npx skills add raamiiChu/skills -g -a claude-code codex cursor -s commit-check docs-sync browser-check session-to-skill add-dependency design-review
+```
+
+其餘四個看情況使用：`coach-tdd` 用於練習專案，`fact-check` 用於含真實事實的內容，`r3f-scroll-site` 用於 3D 網站，`wait-what` 需要時手動呼叫。
+
 ## 使用
 
 在 Claude Code 開新的 session，輸入 `/` 即可看到這些 skill。skill 的 `description` 符合當下任務時，agent 會自動載入；`wait-what` 只在你指名呼叫時執行。
