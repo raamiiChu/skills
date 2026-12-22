@@ -63,7 +63,11 @@ The other four are situational: `coach-tdd` for practice projects, `fact-check` 
 
 ## Usage
 
-In Claude Code, start a new session and type `/` to see the skills. Agents load a skill on their own when its `description` matches the task; `wait-what` only runs when you invoke it by name.
+- Start a new session (or restart the agent) after installing, so it picks up the new skills.
+- You rarely need to call a skill. The agent loads one on its own when the task matches its `description`: say "commit this" and `commit-check` runs; say "check whether the docs need updating" and `docs-sync` runs.
+- To call one explicitly, name it the way your agent invokes skills, for example `/commit-check` in Claude Code. Other agents have their own syntax; see their documentation.
+- `wait-what` never loads on its own: invoke it by name when a reply did not make sense.
+- A project's own agent instructions take precedence: a skill follows that project's check commands, commit rules and conventions.
 
 ## Skills
 
@@ -79,6 +83,14 @@ In Claude Code, start a new session and type `/` to see the skills. Agents load 
 | [`fact-check`](fact-check/SKILL.md) | Verifies facts, figures, coordinates, translated names and quotations: at least two sources, nothing from memory, inferences and disputes marked. |
 | [`docs-sync`](docs-sync/SKILL.md) | Checks whether a change needs `CLAUDE.md`, rules or docs updated, writes at the right layer and never copies values that will drift. |
 | [`r3f-scroll-site`](r3f-scroll-site/SKILL.md) | Architecture rules and pitfalls for scroll-driven 3D sites with React Three Fiber: Lenis synced to the R3F loop, a single timeline, a pure-function camera rail with parallel transport, glowing `Line2` lines with Max blending and HDR Bloom, point-cloud morphs, and R3F + Next.js traps. Details in `references/`. |
+
+## Other skills I use
+
+Skills by other people that I install alongside these, straight from their repositories so updates come with `npx skills update`:
+
+| Skill | What it does | Install |
+| --- | --- | --- |
+| [`eli5`](https://github.com/dreambigou/eli5) by Andrew Ou | Explains a topic, code or error for a chosen audience (a child, a manager, an engineer, your parents), adjusting vocabulary, analogies and depth. | `npx skills add dreambigou/eli5 -g -a claude-code codex cursor` |
 
 ## Writing a new skill
 

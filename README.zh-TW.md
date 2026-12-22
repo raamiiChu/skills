@@ -63,7 +63,11 @@ npx skills add raamiiChu/skills -g -a claude-code codex cursor -s commit-check d
 
 ## 使用
 
-在 Claude Code 開新的 session，輸入 `/` 即可看到這些 skill。skill 的 `description` 符合當下任務時，agent 會自動載入；`wait-what` 只在你指名呼叫時執行。
+- 安裝後開新的 session（或重新啟動 agent），才會載入新的 skill。
+- 大多不需要手動呼叫。任務符合 skill 的 `description` 時，agent 會自動載入：說「幫我 commit」就會執行 `commit-check`；說「檢查文件要不要更新」就會執行 `docs-sync`。
+- 要明確呼叫時，依你的 agent 呼叫 skill 的方式輸入名稱，例如 Claude Code 是 `/commit-check`；其他 agent 的寫法請看各自的文件。
+- `wait-what` 不會自動載入：看不懂回覆時，再指名呼叫它。
+- 專案自己的 agent 指示優先：skill 會照該專案的檢查指令、commit 規則與慣例執行。
 
 ## 清單
 
@@ -79,6 +83,14 @@ npx skills add raamiiChu/skills -g -a claude-code codex cursor -s commit-check d
 | [`fact-check`](fact-check/SKILL.md) | 事實、數字、座標、譯名與引文的查證流程：至少兩個來源、不憑記憶、標明推論與爭議。 |
 | [`docs-sync`](docs-sync/SKILL.md) | 檢查改動是否需要更新 `CLAUDE.md`、規則與文件，寫在正確的層級，不抄會變動的數值。 |
 | [`r3f-scroll-site`](r3f-scroll-site/SKILL.md) | 用 React Three Fiber 做捲動式 3D 網站的架構規則與踩過的坑：Lenis 與 R3F 迴圈同步、單一時間軸、以 parallel transport 決定朝向的純函式鏡頭軌道、Max 混色與 HDR Bloom 的發光 `Line2`、點雲形變，以及 R3F 搭配 Next.js 的陷阱。細節在 `references/`。 |
+
+## 我也在用的 skill
+
+別人寫的 skill，與這個 repo 一起使用。直接從原作者的 repo 安裝，`npx skills update` 就能拿到更新：
+
+| Skill | 用途 | 安裝 |
+| --- | --- | --- |
+| [`eli5`](https://github.com/dreambigou/eli5)（Andrew Ou） | 依指定對象（小孩、主管、工程師、爸媽）解釋主題、程式碼或錯誤訊息，調整用詞、比喻與深度。 | `npx skills add dreambigou/eli5 -g -a claude-code codex cursor` |
 
 ## 撰寫新 skill
 
