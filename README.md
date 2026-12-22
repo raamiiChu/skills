@@ -1,0 +1,37 @@
+# Skills
+
+Claude Code 的個人 skills，適用於任何專案（Next.js／TypeScript、Django／Python 皆可）。專案自己的 `CLAUDE.md` 與規則優先於這裡的 skill。
+
+## 安裝
+
+直接 clone 到個人 skills 目錄：
+
+```bash
+git clone https://github.com/raamiiChu/skills ~/.claude/skills
+```
+
+`~/.claude/skills` 已經存在時，先備份或合併裡面原有的 skill。之後更新：
+
+```bash
+git -C ~/.claude/skills pull
+```
+
+開新的 Claude Code session 後，輸入 `/` 即可看到這些 skill。
+
+## 清單
+
+| Skill | 用途 |
+| --- | --- |
+| [`session-to-skill`](session-to-skill/SKILL.md) | 工作告一段落後回顧 session，判斷哪些該寫成 skill，哪些該放 `CLAUDE.md`、memory、hook 或測試。 |
+| [`wait-what`](wait-what/SKILL.md) | 看不懂上一則回覆時，要求用短句、一句一個概念重講（只能手動呼叫）。 |
+| [`commit-check`](commit-check/SKILL.md) | 跑專案的檢查，只 stage 這次完成的檔案，寫好 commit message，push 前停下。 |
+| [`add-dependency`](add-dependency/SKILL.md) | 裝套件前先檢查相依、發布時間、授權與載入方式，裝完確認沒帶進多餘的東西（JS 與 Python）。 |
+| [`coach-tdd`](coach-tdd/SKILL.md) | 教練模式：先定契約、寫簽名與測試，證明測試會失敗也能通過，再分層給提示，最後用重構名稱 review。 |
+| [`browser-check`](browser-check/SKILL.md) | 用 headless Chrome 截圖、連拍捲動位置、比對畫面是否在動，並讀取 console 錯誤。附無相依的 `shot.mjs`（Node 22+）。 |
+| [`design-review`](design-review/SKILL.md) | 對照設計稿與程式碼，把差異分成「現在能改」「先做外觀」「要等」三類，並標出與專案規則衝突之處。 |
+| [`fact-check`](fact-check/SKILL.md) | 事實、數字、座標、譯名與引文的查證流程：至少兩個來源、不憑記憶、標明推論與爭議。 |
+| [`docs-sync`](docs-sync/SKILL.md) | 檢查改動是否需要更新 `CLAUDE.md`、規則與文件，寫在正確的層級，不抄會變動的數值。 |
+
+## 撰寫新 skill
+
+用 `session-to-skill` 產生或更新。每個 skill 一個資料夾，資料夾名稱與 frontmatter 的 `name` 相同；`description` 決定何時自動載入，需寫出觸發情境與實際會說的中文說法。這個 repo 是公開的，skill 裡不放個人資訊、密鑰或公司內部資料。
