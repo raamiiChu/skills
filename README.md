@@ -35,3 +35,7 @@ git -C ~/.claude/skills pull
 ## 撰寫新 skill
 
 用 `session-to-skill` 產生或更新。每個 skill 一個資料夾，資料夾名稱與 frontmatter 的 `name` 相同；`description` 決定何時自動載入，需寫出觸發情境與實際會說的中文說法。這個 repo 是公開的，skill 裡不放個人資訊、密鑰或公司內部資料。
+
+## 授權
+
+[MIT](LICENSE)
