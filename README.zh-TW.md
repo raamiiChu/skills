@@ -88,9 +88,15 @@ npx skills add raamiiChu/skills -g -a claude-code codex cursor -s commit-check d
 
 別人寫的 skill，與這個 repo 一起使用。直接從原作者的 repo 安裝，`npx skills update` 就能拿到更新：
 
-| Skill | 用途 | 安裝 |
+| Skill | 作者 | 用途 |
 | --- | --- | --- |
-| [`eli5`](https://github.com/dreambigou/eli5)（Andrew Ou） | 依指定對象（小孩、主管、工程師、爸媽）解釋主題、程式碼或錯誤訊息，調整用詞、比喻與深度。 | `npx skills add dreambigou/eli5 -g -a claude-code codex cursor` |
+| [`eli5`](https://github.com/dreambigou/eli5) | Andrew Ou | 依指定對象（小孩、主管、工程師、爸媽）解釋主題、程式碼或錯誤訊息，調整用詞、比喻與深度。 |
+
+安裝 `eli5`：
+
+```bash
+npx skills add dreambigou/eli5 -g -a claude-code codex cursor
+```
 
 ## 撰寫新 skill
 

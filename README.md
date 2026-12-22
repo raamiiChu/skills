@@ -88,9 +88,15 @@ The other four are situational: `coach-tdd` for practice projects, `fact-check` 
 
 Skills by other people that I install alongside these, straight from their repositories so updates come with `npx skills update`:
 
-| Skill | What it does | Install |
+| Skill | Author | What it does |
 | --- | --- | --- |
-| [`eli5`](https://github.com/dreambigou/eli5) by Andrew Ou | Explains a topic, code or error for a chosen audience (a child, a manager, an engineer, your parents), adjusting vocabulary, analogies and depth. | `npx skills add dreambigou/eli5 -g -a claude-code codex cursor` |
+| [`eli5`](https://github.com/dreambigou/eli5) | Andrew Ou | Explains a topic, code or error for a chosen audience (a child, a manager, an engineer, your parents), adjusting vocabulary, analogies and depth. |
+
+Install `eli5`:
+
+```bash
+npx skills add dreambigou/eli5 -g -a claude-code codex cursor
+```
 
 ## Writing a new skill
 
