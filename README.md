@@ -65,6 +65,10 @@ In Claude Code, start a new session and type `/` to see the skills. Agents load 
 
 Create or update skills with `session-to-skill`. Each skill has its own directory, named the same as the frontmatter `name`; the `description` decides when the skill loads, so it lists the triggering situations and the phrases actually used (including Chinese ones). This repository is public: keep personal information, secrets and company-internal material out of the skills.
 
+## Credits
+
+[`wait-what`](wait-what/SKILL.md) is adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md), used under the MIT License; its copyright notice is in [`wait-what/LICENSE`](wait-what/LICENSE).
+
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE), except where a skill's own directory holds a separate licence (see Credits).
