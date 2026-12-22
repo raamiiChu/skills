@@ -2,7 +2,7 @@
 
 繁體中文 | [English](README.md)
 
-Claude Code 的個人 skills，適用於任何專案（Next.js／TypeScript、Django／Python 皆可）。專案自己的 `CLAUDE.md` 與規則優先於這裡的 skill。
+Claude Code 的個人 skills。大多適用於任何專案（Next.js／TypeScript、Django／Python 皆可）；`r3f-scroll-site` 是捲動式 3D 網站的知識包。專案自己的 `CLAUDE.md` 與規則優先於這裡的 skill。
 
 ## 安裝
 
@@ -33,6 +33,7 @@ git -C ~/.claude/skills pull
 | [`design-review`](design-review/SKILL.md) | 對照設計稿與程式碼，把差異分成「現在能改」「先做外觀」「要等」三類，並標出與專案規則衝突之處。 |
 | [`fact-check`](fact-check/SKILL.md) | 事實、數字、座標、譯名與引文的查證流程：至少兩個來源、不憑記憶、標明推論與爭議。 |
 | [`docs-sync`](docs-sync/SKILL.md) | 檢查改動是否需要更新 `CLAUDE.md`、規則與文件，寫在正確的層級，不抄會變動的數值。 |
+| [`r3f-scroll-site`](r3f-scroll-site/SKILL.md) | 用 React Three Fiber 做捲動式 3D 網站的架構規則與踩過的坑：Lenis 與 R3F 迴圈同步、單一時間軸、以 parallel transport 決定朝向的純函式鏡頭軌道、Max 混色與 HDR Bloom 的發光 `Line2`、點雲形變，以及 R3F 搭配 Next.js 的陷阱。細節在 `references/`。 |
 
 ## 撰寫新 skill
 

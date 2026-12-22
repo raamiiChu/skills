@@ -2,7 +2,7 @@
 
 [繁體中文](README.zh-TW.md) | English
 
-Personal skills for Claude Code that work in any project (Next.js / TypeScript, Django / Python and others). A project's own `CLAUDE.md` and rules take precedence over the skills here.
+Personal skills for Claude Code. Most work in any project (Next.js / TypeScript, Django / Python and others); `r3f-scroll-site` is a knowledge pack for scroll-driven 3D sites. A project's own `CLAUDE.md` and rules take precedence over the skills here.
 
 ## Installation
 
@@ -33,6 +33,7 @@ Start a new Claude Code session and type `/` to see the skills.
 | [`design-review`](design-review/SKILL.md) | Compares a design draft with the code and sorts the differences into "change now", "look only, for now" and "has to wait", flagging conflicts with project rules. |
 | [`fact-check`](fact-check/SKILL.md) | Verifies facts, figures, coordinates, translated names and quotations: at least two sources, nothing from memory, inferences and disputes marked. |
 | [`docs-sync`](docs-sync/SKILL.md) | Checks whether a change needs `CLAUDE.md`, rules or docs updated, writes at the right layer and never copies values that will drift. |
+| [`r3f-scroll-site`](r3f-scroll-site/SKILL.md) | Architecture rules and pitfalls for scroll-driven 3D sites with React Three Fiber: Lenis synced to the R3F loop, a single timeline, a pure-function camera rail with parallel transport, glowing `Line2` lines with Max blending and HDR Bloom, point-cloud morphs, and R3F + Next.js traps. Details in `references/`. |
 
 ## Writing a new skill
 
