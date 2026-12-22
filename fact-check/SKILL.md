@@ -55,7 +55,7 @@ recall. Check every line against a text you have in front of you.
 
 - **Get a machine-readable text, not a summary.** A fetch tool that
   summarises pages cannot be trusted for exact wording. Download the raw file
-  (`curl` into the scratchpad) and search it with grep. A PDF you cannot
+  (`curl` into a temporary directory outside the repo) and search it with grep. A PDF you cannot
   extract is a reason to stop, not to guess.
 - **Cite the location** (edition, volume, page or section) in the data
   comment.

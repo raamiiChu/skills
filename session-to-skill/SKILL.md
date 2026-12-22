@@ -1,6 +1,6 @@
 ---
 name: session-to-skill
-description: Reviews the current session once a piece of work wraps up and decides whether anything in it should become a new skill, change an existing one, or go somewhere else (CLAUDE.md, memory, a hook, a test). Use when the user asks to review the session for skills, says a stretch of work is done and wants to capture how it went, or asks things like "這次有什麼適合寫成 skill", "回顧這個 session", "要不要更新 skill".
+description: Reviews the current session once a piece of work wraps up and decides whether anything in it should become a new skill, change an existing one, or go somewhere else (AGENTS.md / CLAUDE.md, memory, a hook, a test). Use when the user asks to review the session for skills, says a stretch of work is done and wants to capture how it went, or asks things like "這次有什麼適合寫成 skill", "回顧這個 session", "要不要更新 skill".
 ---
 
 # Session to skill
@@ -13,17 +13,22 @@ Nothing is written until the user has approved the proposal.
 
 ## 1. Take stock of what already exists
 
-- Read every `SKILL.md` under the project's `.claude/skills/` and the personal
-  `~/.claude/skills/`, so a proposal can update a skill rather than duplicate it.
-- Skim the project's `CLAUDE.md` (and any files it routes to) and the memory
-  index, if there is one, for the same reason: a rule already recorded there
+- Read every `SKILL.md` in the project's and the user's skills directories
+  (`.agents/skills/`, `.claude/skills/`, `~/.agents/skills/`,
+  `~/.claude/skills/`, or wherever this agent keeps them), so a proposal can
+  update a skill rather than duplicate it.
+- Skim the project's agent instructions (`AGENTS.md`, `CLAUDE.md`,
+  `.cursor/rules/`, and any files they route to) and the agent's memory, if
+  it has one, for the same reason: a rule already recorded there
   does not need a skill to repeat it.
 
 ## 2. Review the session
 
-Work from the conversation in context. If it was compacted, the summary names
-the transcript file (`~/.claude/projects/<project>/<session>.jsonl`); read the
-parts the summary glosses over before judging them.
+Work from the conversation in context. If it was compacted and the agent
+keeps a transcript (Claude Code names it in the summary, under
+`~/.claude/projects/`), read the parts the summary glosses over before
+judging them; otherwise ask the user about anything the summary leaves
+unclear.
 
 Look for:
 
@@ -34,7 +39,7 @@ Look for:
   (floating-point boundaries, shell quoting, a lint rule, a tool flag).
 - **Checklists**: things that had to be checked before a step counted as done
   (tests, type check, lint, which files to stage).
-- **Task-specific rules in `CLAUDE.md`**: sections that only matter for one
+- **Task-specific rules in the agent instructions**: sections that only matter for one
   kind of task. Moving them into a skill keeps them out of every session's
   context.
 - **Gaps in existing skills**: a skill that was used but missed a step, gave
@@ -47,10 +52,10 @@ Look for:
 |---|---|
 | **New skill** | A multi-step procedure that will recur, with steps or pitfalls worth writing down. |
 | **Update a skill** | It refines, corrects or extends a procedure an existing skill already covers. |
-| **Project vs personal skill** | Project (`.claude/skills/`) when it depends on this repo; personal (`~/.claude/skills/`) when it works in any repo. |
-| **`CLAUDE.md`** | A project rule that applies to all work, not one task. Suggest the edit; the user owns this file. |
+| **Project vs personal skill** | Project (the repo's skills directory) when it depends on this repo; personal (the user's skills directory) when it works in any repo. |
+| **Agent instructions** (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`) | A project rule that applies to all work, not one task. Suggest the edit; the user owns this file. |
 | **Memory** | A fact about the user, their preferences or the project's state, not a procedure. |
-| **Hook** | A rule that must never be broken. A skill relies on being loaded; a hook is enforced. |
+| **Hook** | A rule that must never be broken, where the agent supports hooks (otherwise a git hook or CI check). A skill relies on being loaded; a hook is enforced. |
 | **Test or lint rule** | Something code can check. |
 | **Drop** | A one-off, or already covered. |
 
@@ -65,8 +70,9 @@ that prompted it), and for skills, the proposed `name` and the triggering
 situations. Put the strongest candidates first; three good candidates beat ten
 weak ones.
 
-Ask the user which to act on (`AskUserQuestion`, multi-select). Do not write
-anything before the answer.
+Ask the user which to act on: with a multiple-choice question tool if the
+agent has one, otherwise as a numbered list they can answer with numbers. Do
+not write anything before the answer.
 
 ## 5. Write or update
 
@@ -82,8 +88,8 @@ For each approved skill:
   the end.
 - Keep `SKILL.md` short. Move long reference material (tables, templates,
   scripts) into files beside it and link to them.
-- **Refer to `CLAUDE.md` rather than copying it**, unless the section is being
-  moved out of `CLAUDE.md` into the skill. In that case, propose replacing the
+- **Refer to the agent instructions rather than copying them**, unless the
+  section is being moved out of them into the skill. In that case, propose replacing the
   section with a one-line pointer to the skill and ask before editing.
 - Match the language and spelling conventions of the existing skills.
 
@@ -94,10 +100,10 @@ rewrite parts the session gave no reason to touch.
 
 - **Project skills are committed.** If the repo is public or shared, make sure
   a skill holds no personal information, secrets, internal hostnames or
-  customer data. If it needs something private, put it in `~/.claude/skills/`
-  instead and say so.
+  customer data. If it needs something private, put it in the user's own skills
+  directory instead and say so.
 - The frontmatter parses (`name`, `description`), and the name matches the
   directory.
 - Do not commit. Report what was created or changed, with links to the files,
-  and list the candidates that went to `CLAUDE.md`, memory or hooks as
+  and list the candidates that went to the agent instructions, memory or hooks as
   suggestions for the user to confirm.

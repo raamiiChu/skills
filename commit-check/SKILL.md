@@ -9,7 +9,8 @@ The working tree usually holds more than the finished change: the user's own
 work in progress, temporary debug code, editor settings, and sometimes edits
 from another session. Only the finished change goes in.
 
-The project's own rules win over this skill: if `CLAUDE.md` says to confirm
+The project's own rules win over this skill: if its agent instructions
+(`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`) say to confirm
 before committing, run a specific hook (`prek`, `pre-commit`, `lefthook`), or
 pass a gate before `git commit`, do that.
 
@@ -17,7 +18,7 @@ pass a gate before `git commit`, do that.
 
 Use what the project already defines, in this order:
 
-1. Commands named in `CLAUDE.md` / `AGENTS.md` (including wrappers such as
+1. Commands named in the agent instructions (including wrappers such as
    `./run_docker.sh test`).
 2. Scripts in `package.json`, `Makefile`, `justfile`, `pyproject.toml`
    (`[tool.*]`), `tox.ini` / `noxfile.py`.
@@ -63,7 +64,8 @@ When something fails, look at where:
 - Files this session never touched, and commits in `git log` it did not make,
   may come from another session or person. Leave them out and name them in
   the report.
-- Documentation and rule files (`CLAUDE.md`, `docs/`, `.claude/`) go with the
+- Documentation and rule files (`AGENTS.md`, `CLAUDE.md`, `docs/`,
+  `.claude/`, `.cursor/`, `.agents/`) go with the
   change they describe, or on their own as a `docs:` commit.
 - Never stage likely secrets (`.env`, credentials, local settings). Warn if
   the user asks to.
@@ -81,7 +83,8 @@ with `--no-verify`.
 - Follow the style in `git log` (Conventional Commits, a ticket prefix, a
   scope). Describe what the change does for the project, not the steps taken.
 - Split unrelated changes into separate, review-sized commits.
-- End with the attribution lines the session's instructions give.
+- Add the co-author or attribution lines the project or the agent's own
+  instructions require, and no others.
 
 ## 6. Report and stop
 

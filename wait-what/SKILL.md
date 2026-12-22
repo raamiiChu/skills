@@ -1,6 +1,6 @@
 ---
 name: wait-what
-description: "Stop. That last message did not land: re-pitch it."
+description: "Stop. That last message did not land: re-pitch it. Use only when the user invokes this skill by name (/wait-what or $wait-what); never load it on your own."
 disable-model-invocation: true
 ---
 

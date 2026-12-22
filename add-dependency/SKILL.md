@@ -10,7 +10,8 @@ check what actually landed.
 
 ## 1. Use the project's tool
 
-Find the package manager from the lockfile and `CLAUDE.md`, and use only that
+Find the package manager from the lockfile and the project's agent
+instructions (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`), and use only that
 one: `pnpm-lock.yaml` → pnpm, `package-lock.json` → npm, `yarn.lock` → yarn,
 `uv.lock` → uv, `poetry.lock` → poetry, `requirements*.txt` / `requirements.in`
 → pip (or pip-tools). Inside a container-based project, run it where the
@@ -74,8 +75,8 @@ project says (e.g. a `run_docker.sh shell` wrapper), not on the host.
 
 ## 5. Record it
 
-- If the project keeps a dependency list or version table (in `CLAUDE.md`,
-  `README`, `docs/`), add the package there.
+- If the project keeps a dependency list or version table (in the agent
+  instructions, `README`, `docs/`), add the package there.
 - If a candidate was rejected for a reason worth remembering (a framework
   peer, an abandoned fork), note it beside where the package is used, so the
   next search does not land on it again.

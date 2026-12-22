@@ -10,7 +10,8 @@ drei, postprocessing, Lenis, zustand, Motion). The red lines below are what
 broke, or would have broken, when ignored. Detail and reasons live in
 `references/`; read the one that matches the task before writing code.
 
-These are defaults, not a framework. A project's own `CLAUDE.md` wins.
+These are defaults, not a framework. A project's own agent instructions
+(`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`) win.
 
 ## Red lines
 

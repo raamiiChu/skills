@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Compares a design draft (a claude.ai artifact, a Figma export, screenshots or an HTML storyboard) with the UI in the code and sorts every difference into what can change now, what can get its look now but waits on other work, and what has to wait - flagging where the draft disagrees with the project's rules. Use when the user shares a design draft link or asks whether the UI can be updated to match it ("看一下最新的設計稿", "確認目前是否有 UI 可以現在調整的", "設計稿有更新", "對照設計稿").
+description: Compares a design draft (a published HTML page or artifact, a Figma export, screenshots or an HTML storyboard) with the UI in the code and sorts every difference into what can change now, what can get its look now but waits on other work, and what has to wait - flagging where the draft disagrees with the project's rules. Use when the user shares a design draft link or asks whether the UI can be updated to match it ("看一下最新的設計稿", "確認目前是否有 UI 可以現在調整的", "設計稿有更新", "對照設計稿").
 ---
 
 # Design review
@@ -10,8 +10,9 @@ layout. Report first, change nothing until the user picks what to do.
 
 ## 1. Read the draft
 
-- Read the current version from its source (an artifact link with the
-  artifact read action, a Figma link with its tool, a file the user attached),
+- Read the current version from its source with whatever tool reaches it (an
+  artifact or page link with the agent's read or fetch tool, a Figma link
+  with its connector, a file the user attached),
   and quote only what it returns: drafts change between versions, so an older
   copy in a past transcript, a summary or memory can say the opposite.
 - A storyboard page is often a script that paints canvases: read its data and
@@ -50,7 +51,8 @@ touches, or a new concept worth explaining if the user is learning.
 
 ## 4. Flag disagreements
 
-- **Draft vs project rules** (`CLAUDE.md`, scoped rules): say which rule is
+- **Draft vs project rules** (the agent instructions: `AGENTS.md`,
+  `CLAUDE.md`, `.cursor/rules/`, scoped rules): say which rule is
   affected and whether it is about look (fine to follow the draft, then
   update the rule) or behaviour (ask).
 - **Draft vs planned features**: the draft shows today's needs. Never drop a

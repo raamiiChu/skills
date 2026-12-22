@@ -1,20 +1,20 @@
 ---
 name: docs-sync
-description: Checks whether a change needs the project's written rules and notes updated - CLAUDE.md, AGENTS.md, .claude/rules/, .claude/docs/, docs/, READMEs, per-app summaries - and updates the ones that do, without bloating CLAUDE.md or copying values that will drift. Use when the user asks "檢查是否要文件更新", "有文件要更新嗎", "目前有文件要更新的嗎", "檢查文件是否有要更新的", names files to check, and after a change that adds a rule, a measured or tuned value, a new file or a renamed identifier.
+description: Checks whether a change needs the project's written rules and notes updated - AGENTS.md, CLAUDE.md, .cursor/rules/, .claude/rules/, .claude/docs/, docs/, READMEs, per-app summaries - and updates the ones that do, without bloating CLAUDE.md or copying values that will drift. Use when the user asks "檢查是否要文件更新", "有文件要更新嗎", "目前有文件要更新的嗎", "檢查文件是否有要更新的", names files to check, and after a change that adds a rule, a measured or tuned value, a new file or a renamed identifier.
 ---
 
 # Keep the docs in step with a change
 
 Agent-facing docs usually split by job. Find how this project splits them
-(read the top of `CLAUDE.md` and any routing table it has), then update the
+(read the top of `AGENTS.md` / `CLAUDE.md` and any routing table it has), then update the
 right layer, not every layer.
 
 A common split:
 
-- **`CLAUDE.md` / `AGENTS.md`**: one-line red lines that must hold whenever the
+- **`AGENTS.md` / `CLAUDE.md`**: one-line red lines that must hold whenever the
   topic comes up, plus pointers. Loaded every session, so every line costs.
-- **Scoped rules** (`.claude/rules/*.md` with `paths:`, or docs routed from a
-  table in `CLAUDE.md`): the how and the detail for one domain.
+- **Scoped rules** (`.claude/rules/*.md` with `paths:`, `.cursor/rules/*.mdc`
+  with `globs:`, nested `AGENTS.md` files, or docs routed from a table): the how and the detail for one domain.
 - **Reasons and maps** (`docs/`, `rule-reasons.md`, a file map, per-app
   summaries, model docs): why a rule exists, where things live.
 
@@ -27,7 +27,8 @@ these usually needs no docs.
 
 ## 2. Find every place that mentions it
 
-- Grep the agent docs, `docs/`, READMEs and `.claude/skills/` for the
+- Grep the agent docs, `docs/`, READMEs and the skills directories (`.claude/skills/`,
+  `.agents/skills/`) for the
   identifiers, class names, commands and terms the change touched. A stale
   sentence is worse than a missing one.
 - New file or directory: check any file map, and whether a scoped rule's
@@ -40,9 +41,9 @@ these usually needs no docs.
 
 ## 3. Write at the right layer
 
-- **`CLAUDE.md`**: only a rule that must hold whenever the topic comes up, in
+- **`AGENTS.md` / `CLAUDE.md`**: only a rule that must hold whenever the topic comes up, in
   one line, with a pointer to where the detail lives. When a scoped rule file
-  names the `CLAUDE.md` section holding its red line, change both together.
+  names the top-level section holding its red line, change both together.
 - **Scoped rules or reasons docs**: the how and the why.
 - **Do not copy tunable values.** Name the variable and the file
   (`--text-xs` in `globals.css`, `SHAPE_FRAMING` in `timeline.ts`,

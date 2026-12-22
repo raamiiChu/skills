@@ -25,14 +25,19 @@ dev-only login route, never their real credentials.
 
 Use `shot.mjs` beside this file (Node 22+, no npm dependencies; it finds
 Chrome on Windows, macOS, Linux and in Claude Code's cloud container, or takes
-`CHROME=<path>`). Write the PNGs to the scratchpad, never into the repo:
+`CHROME=<path>`). Write the PNGs to a temporary directory outside the repo,
+never into it. The script's path depends on where the skill was installed
+(`~/.agents/skills/…`, `~/.claude/skills/…` or the project's skills
+directory):
 
 ```sh
-node ~/.claude/skills/browser-check/shot.mjs \
-  --url=http://localhost:3000/<path> --out=<scratchpad>/a.png
+node <skills dir>/browser-check/shot.mjs \
+  --url=http://localhost:3000/<path> --out=<tmp dir>/a.png
 ```
 
-Then open the PNG with Read. It also prints the page's console errors,
+Then open the PNG with the agent's file or image viewer. If the agent cannot
+view images, say so and give the user the paths instead of describing a
+screenshot you have not seen. The script also prints the page's console errors,
 warnings and uncaught exceptions.
 
 - **Phone view**: `--size=390x844` (any width under 600 turns on mobile
