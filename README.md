@@ -6,9 +6,9 @@ Personal skills for AI coding agents (Claude Code, Codex, Cursor and others). Mo
 
 ## Installation
 
-The skills use the open Agent Skills format (a folder with a `SKILL.md`), so they work in Claude Code, Codex, Cursor and other agents that read it. Choose one method; do not mix them in the same directory.
+The skills use the open Agent Skills format (a folder with a `SKILL.md`), so they work in Claude Code, Codex, Cursor and other agents that read it.
 
-### With the `skills` CLI (pick skills and agents)
+Install with the [`skills`](https://github.com/vercel-labs/skills) CLI, which lets you pick skills and agents.
 
 List the skills in this repository without installing anything:
 
@@ -42,23 +42,7 @@ npx skills remove -g -s commit-check
 - Files go to `~/.agents/skills/`, which Codex and Cursor read directly; Claude Code gets symlinks in `~/.claude/skills/`. If symlinks fail (for example on Windows without Developer Mode), add `--copy`.
 - The CLI sends anonymous install telemetry to skills.sh by default; add `--no-telemetry` to opt out.
 
-### With git (Claude Code only, no npm)
-
-Everything:
-
-```bash
-git clone https://github.com/raamiiChu/skills ~/.claude/skills
-```
-
-Only some skills:
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/raamiiChu/skills ~/.claude/skills && git -C ~/.claude/skills sparse-checkout set commit-check browser-check
-```
-
-If `~/.claude/skills` already exists, back up or merge the skills in it first. Update with `git -C ~/.claude/skills pull`; add a skill to a sparse checkout with `git -C ~/.claude/skills sparse-checkout add <name>`.
-
-### Using them
+## Usage
 
 In Claude Code, start a new session and type `/` to see the skills. Agents load a skill on their own when its `description` matches the task; `wait-what` only runs when you invoke it by name.
 

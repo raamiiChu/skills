@@ -6,9 +6,9 @@ AI coding agent（Claude Code、Codex、Cursor 等）的個人 skills。大多�
 
 ## 安裝
 
-這些 skill 使用開放的 Agent Skills 格式（一個資料夾加一份 `SKILL.md`），Claude Code、Codex、Cursor 和其他支援這個格式的 agent 都能用。以下方法擇一，不要在同一個目錄混用。
+這些 skill 使用開放的 Agent Skills 格式（一個資料夾加一份 `SKILL.md`），Claude Code、Codex、Cursor 和其他支援這個格式的 agent 都能用。
 
-### 用 `skills` CLI（可挑 skill、挑 agent）
+用 [`skills`](https://github.com/vercel-labs/skills) CLI 安裝，可以挑 skill、挑 agent。
 
 列出這個 repo 的 skill，不安裝：
 
@@ -42,23 +42,7 @@ npx skills remove -g -s commit-check
 - 檔案放在 `~/.agents/skills/`，Codex 與 Cursor 直接讀這裡；Claude Code 則在 `~/.claude/skills/` 建立 symlink 指過去。無法建立 symlink 時（例如 Windows 沒開開發人員模式），加上 `--copy`。
 - 這個 CLI 預設會把匿名的安裝紀錄回傳給 skills.sh；不想回傳就加 `--no-telemetry`。
 
-### 用 git（只給 Claude Code，不需要 npm）
-
-全部：
-
-```bash
-git clone https://github.com/raamiiChu/skills ~/.claude/skills
-```
-
-只裝部分 skill：
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/raamiiChu/skills ~/.claude/skills && git -C ~/.claude/skills sparse-checkout set commit-check browser-check
-```
-
-`~/.claude/skills` 已經存在時，先備份或合併裡面原有的 skill。更新用 `git -C ~/.claude/skills pull`；稀疏 checkout 要再加 skill 時用 `git -C ~/.claude/skills sparse-checkout add <名稱>`。
-
-### 使用
+## 使用
 
 在 Claude Code 開新的 session，輸入 `/` 即可看到這些 skill。skill 的 `description` 符合當下任務時，agent 會自動載入；`wait-what` 只在你指名呼叫時執行。
 
