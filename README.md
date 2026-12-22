@@ -1,41 +1,43 @@
 # Skills
 
-Claude Code 的個人 skills，適用於任何專案（Next.js／TypeScript、Django／Python 皆可）。專案自己的 `CLAUDE.md` 與規則優先於這裡的 skill。
+[繁體中文](README.zh-TW.md) | English
 
-## 安裝
+Personal skills for Claude Code that work in any project (Next.js / TypeScript, Django / Python and others). A project's own `CLAUDE.md` and rules take precedence over the skills here.
 
-直接 clone 到個人 skills 目錄：
+## Installation
+
+Clone straight into the personal skills directory:
 
 ```bash
 git clone https://github.com/raamiiChu/skills ~/.claude/skills
 ```
 
-`~/.claude/skills` 已經存在時，先備份或合併裡面原有的 skill。之後更新：
+If `~/.claude/skills` already exists, back up or merge the skills already in it first. To update later:
 
 ```bash
 git -C ~/.claude/skills pull
 ```
 
-開新的 Claude Code session 後，輸入 `/` 即可看到這些 skill。
+Start a new Claude Code session and type `/` to see the skills.
 
-## 清單
+## Skills
 
-| Skill | 用途 |
+| Skill | What it does |
 | --- | --- |
-| [`session-to-skill`](session-to-skill/SKILL.md) | 工作告一段落後回顧 session，判斷哪些該寫成 skill，哪些該放 `CLAUDE.md`、memory、hook 或測試。 |
-| [`wait-what`](wait-what/SKILL.md) | 看不懂上一則回覆時，要求用短句、一句一個概念重講（只能手動呼叫）。 |
-| [`commit-check`](commit-check/SKILL.md) | 跑專案的檢查，只 stage 這次完成的檔案，寫好 commit message，push 前停下。 |
-| [`add-dependency`](add-dependency/SKILL.md) | 裝套件前先檢查相依、發布時間、授權與載入方式，裝完確認沒帶進多餘的東西（JS 與 Python）。 |
-| [`coach-tdd`](coach-tdd/SKILL.md) | 教練模式：先定契約、寫簽名與測試，證明測試會失敗也能通過，再分層給提示，最後用重構名稱 review。 |
-| [`browser-check`](browser-check/SKILL.md) | 用 headless Chrome 截圖、連拍捲動位置、比對畫面是否在動，並讀取 console 錯誤。附無相依的 `shot.mjs`（Node 22+）。 |
-| [`design-review`](design-review/SKILL.md) | 對照設計稿與程式碼，把差異分成「現在能改」「先做外觀」「要等」三類，並標出與專案規則衝突之處。 |
-| [`fact-check`](fact-check/SKILL.md) | 事實、數字、座標、譯名與引文的查證流程：至少兩個來源、不憑記憶、標明推論與爭議。 |
-| [`docs-sync`](docs-sync/SKILL.md) | 檢查改動是否需要更新 `CLAUDE.md`、規則與文件，寫在正確的層級，不抄會變動的數值。 |
+| [`session-to-skill`](session-to-skill/SKILL.md) | Reviews the session when a piece of work wraps up and decides what should become a skill, and what belongs in `CLAUDE.md`, memory, a hook or a test instead. |
+| [`wait-what`](wait-what/SKILL.md) | Asks for the last reply again in short sentences, one idea per sentence (manual invocation only). |
+| [`commit-check`](commit-check/SKILL.md) | Runs the project's checks, stages only the files finished in this change, writes the commit message and stops before pushing. |
+| [`add-dependency`](add-dependency/SKILL.md) | Vets a package's dependencies, release age, licence and module format before installing, then checks nothing unexpected came with it (JS and Python). |
+| [`coach-tdd`](coach-tdd/SKILL.md) | Coaching mode: agree the contract, scaffold the signature and tests, prove the tests can fail and pass, hint in layers, then review with refactoring names. |
+| [`browser-check`](browser-check/SKILL.md) | Screenshots a page in headless Chrome, shoots several scroll positions in one load, compares frames for motion and reads console errors. Ships a dependency-free `shot.mjs` (Node 22+). |
+| [`design-review`](design-review/SKILL.md) | Compares a design draft with the code and sorts the differences into "change now", "look only, for now" and "has to wait", flagging conflicts with project rules. |
+| [`fact-check`](fact-check/SKILL.md) | Verifies facts, figures, coordinates, translated names and quotations: at least two sources, nothing from memory, inferences and disputes marked. |
+| [`docs-sync`](docs-sync/SKILL.md) | Checks whether a change needs `CLAUDE.md`, rules or docs updated, writes at the right layer and never copies values that will drift. |
 
-## 撰寫新 skill
+## Writing a new skill
 
-用 `session-to-skill` 產生或更新。每個 skill 一個資料夾，資料夾名稱與 frontmatter 的 `name` 相同；`description` 決定何時自動載入，需寫出觸發情境與實際會說的中文說法。這個 repo 是公開的，skill 裡不放個人資訊、密鑰或公司內部資料。
+Create or update skills with `session-to-skill`. Each skill has its own directory, named the same as the frontmatter `name`; the `description` decides when the skill loads, so it lists the triggering situations and the phrases actually used (including Chinese ones). This repository is public: keep personal information, secrets and company-internal material out of the skills.
 
-## 授權
+## Licence
 
 [MIT](LICENSE)
